@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gardnerella Vaginitis (Bacterial Vaginosis) | PHN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover, .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #7e22ce; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { gv: { light: '#f5f3ff', DEFAULT: '#7e22ce', dark: '#4c1d95', accent: '#d946ef' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-gv-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-female mr-2"></i> Gardnerella</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-gv-dark to-gv text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-bacteria text-gv-light mr-2"></i> Gardnerella Vaginitis</h1>
+            <p class="text-sm text-slate-300 mt-1 font-medium">Bacterial Vaginosis · PHN Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-gv-light text-gv-dark border-r-4 border-gv-dark"><i class="fa-solid fa-house w-6 nav-icon"></i> Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Epidemiology & Overview</button></li>
+                <li><button onclick="showSection('transmission')" id="btn-transmission" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Transmission & Risk Factors</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Clinical Features & Diagnosis</button></li>
+                <li><button onclick="showSection('treatment')" id="btn-treatment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-pills w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Treatment & Complications</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-shield-virus w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Prevention & Health Education</button></li>
+                <li><button onclick="showSection('phn')" id="btn-phn" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role & Nursing Care</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Mnemonics & Key Facts</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <!-- Active Recall Toggle -->
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-gv mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-gv"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-gv-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-microscope text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-gv-light mb-6"><i class="fa-solid fa-bacteria text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Sexually Associated Infection</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 drop-shadow-md">Gardnerella Vaginitis<br><span class="text-3xl md:text-5xl text-gv-light">(Bacterial Vaginosis)</span></h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg font-medium">"Most common cause of abnormal vaginal discharge – often overlooked but treatable."</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-gv hover:bg-gv-dark text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Start Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Epidemiology & Overview (PDF 307) -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-chart-line text-gv mr-4"></i> Epidemiology & Overview</h2>
+                    <div class="bg-red-50 border-l-4 border-gv p-4 mb-6 rounded-r">
+                        <p><strong class="text-gv-dark">Bacterial Vaginosis (BV)</strong> – a polymicrobial clinical syndrome resulting from replacement of normal lactobacilli with high concentrations of anaerobic bacteria (including <em>Gardnerella vaginalis</em>, <em>Mobiluncus</em>, <em>Prevotella</em>). It is the <span class="reveal-text">most common cause of vaginal discharge</span> in women of reproductive age.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-globe text-gv mr-2"></i> Prevalence</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li>Common worldwide; affects 10‑30% of pregnant women.</li>
+                                <li>Associated with <span class="reveal-text">multiple sexual partners, douching, smoking, and IUD use</span>.</li>
+                                <li>Often asymptomatic (up to 50% of cases).</li>
+                                <li>Not considered a classic sexually transmitted infection but linked to sexual activity.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-biohazard text-gv mr-2"></i> Causative Agents</h3>
+                            <p>Primarily <span class="reveal-text">Gardnerella vaginalis</span> (facultative anaerobic Gram‑variable rod) plus other anaerobes (e.g., <em>Atopobium vaginae</em>, <em>Mobiluncus</em>).</p>
+                            <p class="mt-2">The normal vaginal flora (<em>Lactobacillus</em> spp.) is decreased, leading to increased vaginal pH (>4.5).</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3 text-2xl text-gv"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Transmission & Risk Factors -->
+            <section id="transmission" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-hand-holding-medical text-gv mr-4"></i> Transmission & Risk Factors</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border-red-200 border">
+                            <h3 class="font-bold text-lg text-red-800"><i class="fa-solid fa-people-arrows"></i> Mode of Transmission</h3>
+                            <ul class="list-disc pl-5 mt-2 text-sm">
+                                <li>Not strictly an STI, but <span class="reveal-text">sexually associated</span> – more common in sexually active women.</li>
+                                <li>Rare in women who have never had sexual intercourse.</li>
+                                <li>Male partners do not require routine treatment (no proven benefit).</li>
+                                <li>May be transmitted via oral‑genital contact or contaminated fomites (theoretical).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 p-5 rounded-xl border-amber-200 border">
+                            <h3 class="font-bold text-lg">Risk Factors</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Multiple or new sexual partners</li>
+                                <li>Douching (disrupts normal flora)</li>
+                                <li>Cigarette smoking</li>
+                                <li>Intrauterine device (IUD) use</li>
+                                <li>Lack of Lactobacillus colonization</li>
+                                <li>Antibiotic use (alters vaginal flora)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Flip card: Key organisms -->
+                    <div class="flip-card w-full md:w-2/3 mx-auto mt-6 mb-4 perspective-1000 cursor-pointer" id="flipCardGV">
+                        <div class="relative h-44 w-full transition-all duration-500 transform-style-3d flip-inner rounded-xl">
+                            <div class="absolute h-full w-full bg-slate-50 border-2 border-slate-300 rounded-xl shadow-md flex flex-col items-center justify-center backface-hidden"><p class="text-sm font-bold">Tap/Hover</p><h3 class="text-2xl font-black text-gv-dark">BV Key Features</h3></div>
+                            <div class="absolute h-full w-full bg-gv-dark text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-4 text-center backface-hidden rotate-y-180">
+                                <p class="text-sm leading-tight">🔬 <strong>Amsel criteria (clinical diagnosis)</strong><br>① Thin, homogenous gray/white discharge<br>② Vaginal pH >4.5<br>③ Positive whiff test (fishy odor with KOH)<br>④ Clue cells on microscopy (≥20%)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('transmission')" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Clinical Features & Diagnosis (PDF 307-308) -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-stethoscope text-gv mr-4"></i> Clinical Features & Diagnosis</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-red-800">Signs & Symptoms</h3>
+                            <ul class="list-disc pl-5 text-sm mt-2">
+                                <li><span class="reveal-text">Thin, homogenous grayish‑white or yellowish vaginal discharge</span> – adheres to vaginal walls.</li>
+                                <li><span class="reveal-text">“Fishy” odor</span> (especially after sexual intercourse or during menses).</li>
+                                <li>Mild vulvar itching or burning (but often minimal or absent).</li>
+                                <li>Asymptomatic in about 50% of cases.</li>
+                                <li>No significant inflammation (hence “vaginitis” is a misnomer; preferred term: bacterial vaginosis).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-blue-800">Diagnostic Criteria (Amsel)</h3>
+                            <p class="text-sm font-bold">At least 3 of 4:</p>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>1. Homogenous discharge</li>
+                                <li>2. Vaginal pH >4.5</li>
+                                <li>3. Positive <span class="reveal-text">“whiff test”</span> – fishy odor upon adding 10% KOH</li>
+                                <li>4. <span class="reveal-text">Clue cells</span> (epithelial cells studded with bacteria) on saline microscopy</li>
+                            </ul>
+                            <p class="mt-2 text-sm"><strong>Gram stain (Nugent score)</strong> is gold standard for research.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Treatment & Complications (PDF 308) -->
+            <section id="treatment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-pills text-gv mr-4"></i> Treatment & Complications</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-green-800"><i class="fa-solid fa-capsules"></i> Recommended Regimens</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><strong>First‑line:</strong> <span class="reveal-text">Metronidazole 500 mg orally twice daily for 7 days</span> (cure rate ~80‑90%).</li>
+                                <li><strong>Alternative:</strong> Metronidazole 0.75% vaginal gel once daily for 5 days.</li>
+                                <li><strong>Clindamycin 2% cream</strong> intravaginally once daily for 7 days.</li>
+                                <li>Tinidazole 2 g orally once daily for 2 days.</li>
+                                <li>Secnidazole 2 g oral single dose (newer option).</li>
+                                <li><strong>Note:</strong> Avoid alcohol during metronidazole/tinidazole treatment (disulfiram‑like reaction).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-red-800"><i class="fa-solid fa-exclamation-triangle"></i> Complications</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><span class="reveal-text">Pregnancy complications:</span> preterm birth, premature rupture of membranes, postpartum endometritis, low birth weight.</li>
+                                <li>Increased risk of acquisition of HIV, HSV‑2, chlamydia, gonorrhea.</li>
+                                <li>Post‑gynecologic surgery infection (e.g., post‑hysterectomy cuff cellulitis).</li>
+                                <li>Recurrent BV is common (50% recurrence within 6 months).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4 border-l-4 border-amber-600">
+                        <p class="font-bold">⚠️ Pregnancy management: Treat symptomatic BV in pregnant women to reduce adverse outcomes. Oral metronidazole is safe in pregnancy.</p>
+                    </div>
+                    <button onclick="openQuiz('treatment')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Prevention & Health Education -->
+            <section id="prevention" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-shield-virus text-gv mr-4"></i> Prevention & Health Education</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li><strong>Avoid douching</strong> – disrupts normal lactobacilli and increases BV risk.</li>
+                        <li>Use condoms consistently to reduce risk of BV and other STIs (though BV is not strictly STI, condoms may lower recurrence).</li>
+                        <li>Limit number of sexual partners.</li>
+                        <li>Do not smoke; smoking is a risk factor.</li>
+                        <li>Proper hygiene: wash external genitalia with mild soap and water, avoid scented products.</li>
+                        <li>Eat yogurt or take probiotics (Lactobacillus) – may help restore normal flora, but evidence limited.</li>
+                        <li>Complete full course of antibiotics even if symptoms resolve.</li>
+                    </ul>
+                    <div class="bg-cyan-50 p-4 rounded-lg mt-6 border-l-4 border-cyan-600">
+                        <p class="font-bold">📌 Patient Education Points:</p>
+                        <p>• BV is not a “dirty” condition – it’s an imbalance of vaginal flora.<br>• Partners do not need treatment unless recurrent.<br>• Use condoms to prevent recurrence and STIs.<br>• Avoid alcohol when taking metronidazole.</p>
+                    </div>
+                    <button onclick="openQuiz('prevention')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: PHN Role & Nursing Care -->
+            <section id="phn" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-user-nurse text-gv mr-4"></i> PHN Role & Nursing Care</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Take a complete sexual and gynecological history; assess for BV symptoms.</li>
+                        <li>Assist in specimen collection for microscopy (wet mount for clue cells, whiff test).</li>
+                        <li>Provide patient education about the condition, treatment adherence, and prevention of recurrence.</li>
+                        <li>Advise avoidance of alcohol with metronidazole (can cause severe nausea, vomiting, flushing).</li>
+                        <li>Counsel pregnant women about the importance of treatment to reduce preterm birth risk.</li>
+                        <li>Screen for other STIs (chlamydia, gonorrhea, trichomoniasis) in sexually active women with BV.</li>
+                        <li>Encourage partner notification – though treatment not routine, partners should be evaluated for STIs.</li>
+                        <li>Refer complicated or recurrent cases to physician.</li>
+                    </ul>
+                    <button onclick="openQuiz('phn')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Mnemonics & Key Facts -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-gv pb-3"><i class="fa-solid fa-brain text-gv mr-4"></i> Mnemonics & Key Facts</h2>
+                    <div class="overflow-x-auto rounded-lg border">
+                        <table class="min-w-full text-sm">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-2">Topic</th><th class="p-2">Mnemonic</th><th class="p-2">Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><td class="p-2 font-semibold">Amsel criteria</td><td class="font-black text-gv">4 C’s</td><td class="reveal-text">Clue cells, Color (homogenous gray/white), pH (>4.5), fishy odor (whiff)</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">BV risk factors</td><td class="font-black text-gv">D.I.S.C.O.</td><td class="reveal-text">Douching, IUD, Smoking, sexual Contact (multiple partners), Other antibiotics</td></tr>
+                                <tr><td class="p-2 font-semibold">Treatment reminders</td><td class="font-black text-gv">No alcohol</td><td class="reveal-text">Metronidazole + alcohol = disulfiram reaction</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">Pregnancy risks</td><td class="font-black text-gv">P.R.E.T.E.R.M.</td><td class="reveal-text">Preterm birth, PROM, Endometritis, low birth weight</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">50‑item exam covering all aspects: microbiology, epidemiology, clinical picture, Amsel criteria, treatment, complications, pregnancy issues, and PHN role. Score ≥80% to master the module.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 text-xl"><i class="fa-solid fa-flag-checkered mr-2"></i> Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score at least <span class="font-bold text-gv">80%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-gv text-white font-bold py-4 rounded-xl hover:bg-gv-dark transition-colors shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // ---------- QUIZ DATA (based on PDF 307-308) ----------
+        const quizzes = {
+            overview: { title: "Epidemiology & Overview", next: "transmission", questions: [
+                { q: "What is the most common cause of abnormal vaginal discharge in reproductive‑age women?", options: ["Candidiasis", "Trichomoniasis", "Bacterial vaginosis (Gardnerella)", "Chlamydia"], ans: 2 },
+                { q: "Which organism is most commonly associated with bacterial vaginosis?", options: ["Candida albicans", "Trichomonas vaginalis", "Gardnerella vaginalis", "Neisseria gonorrhoeae"], ans: 2 },
+                { q: "BV is characterized by a decrease in which normal vaginal flora?", options: ["Lactobacillus", "E. coli", "Streptococcus", "Staphylococcus"], ans: 0 },
+                { q: "What is the typical vaginal pH in BV?", options: ["<4.0", ">4.5", "Neutral (7.0)", "3.5"], ans: 1 },
+                { q: "What percentage of women with BV are asymptomatic?", options: ["<10%", "About 50%", ">90%", "100%"], ans: 1 },
+                { q: "Which of the following is NOT a risk factor for BV?", options: ["Douching", "Multiple sexual partners", "Condom use", "Smoking"], ans: 2 },
+                { q: "The term 'nonspecific vaginitis' historically refers to:", options: ["Candidiasis", "Trichomoniasis", "Bacterial vaginosis", "Gonorrhea"], ans: 2 },
+                { q: "BV is considered a sexually transmitted infection (STI) by CDC classification?", options: ["Yes, always", "No, but it is sexually associated", "Only in men", "Only in pregnant women"], ans: 1 },
+                { q: "Which population has the highest prevalence of BV?", options: ["Postmenopausal women", "Women of reproductive age", "Prepubertal girls", "Men"], ans: 1 },
+                { q: "The normal vaginal flora is dominated by:", options: ["E. coli", "Lactobacillus species", "Gardnerella", "Candida"], ans: 1 }
+            ] },
+            transmission: { title: "Transmission & Risk Factors", next: "clinical", questions: [
+                { q: "Which of the following is a risk factor for BV?", options: ["Using condoms consistently", "Douching", "Monogamous relationship", "Vaginal estrogen"], ans: 1 },
+                { q: "Why is male partner treatment NOT routinely recommended?", options: ["Because BV is not an STI and treatment does not reduce recurrence", "Because men cannot carry Gardnerella", "Because antibiotics are ineffective in men", "Because men are immune"], ans: 0 },
+                { q: "IUD use is associated with increased risk of BV. True or false?", options: ["True", "False"], ans: 0 },
+                { q: "Which behavior disrupts normal lactobacilli most directly?", options: ["Frequent bathing", "Douching", "Wearing cotton underwear", "Urinating after sex"], ans: 1 },
+                { q: "BV is more common in women who:", options: ["Are virgins", "Have multiple sexual partners", "Use oral contraceptives", "Are postmenopausal"], ans: 1 },
+                { q: "Smoking increases BV risk by:", options: ["Altering vaginal flora and immune response", "Directly causing infection", "Increasing estrogen", "No effect"], ans: 0 },
+                { q: "Transmission of BV can occur through:", options: ["Toilet seats", "Swimming pools", "Sexual contact (female‑to‑female transmission documented)", "Insect bites"], ans: 2 },
+                { q: "What proportion of women with BV have no symptoms?", options: ["10%", "25%", "50%", "75%"], ans: 2 },
+                { q: "Which of the following is NOT associated with increased BV risk?", options: ["Intrauterine device", "Cigarette smoking", "Consistent condom use", "New sexual partner"], ans: 2 },
+                { q: "Recurrence of BV after treatment is common; what is the approximate recurrence rate within 6 months?", options: ["10%", "30%", "50%", "80%"], ans: 2 }
+            ] },
+            clinical: { title: "Clinical Features & Diagnosis", next: "treatment", questions: [
+                { q: "What is the classic description of BV discharge?", options: ["Thick, white, cottage cheese‑like", "Thin, homogenous, grayish‑white", "Frothy, yellow‑green", "Bloody, purulent"], ans: 1 },
+                { q: "The ‘whiff test’ is positive when:", options: ["Fishy odor after adding 10% KOH", "No odor after adding KOH", "Ammonia odor", "Sweet odor"], ans: 0 },
+                { q: "Clue cells are:", options: ["Red blood cells with parasites", "Vaginal epithelial cells studded with bacteria", "White blood cells with bacteria", "Squamous cells with fungal hyphae"], ans: 1 },
+                { q: "How many of the Amsel criteria must be present to diagnose BV?", options: ["1", "2", "3", "4"], ans: 2 },
+                { q: "What is the gold standard for BV diagnosis in research?", options: ["Amsel criteria", "Gram stain (Nugent score)", "Culture", "PCR"], ans: 1 },
+                { q: "Which of the following is NOT an Amsel criterion?", options: ["Homogenous discharge", "Vaginal pH >4.5", "Positive whiff test", "Presence of pseudohyphae"], ans: 3 },
+                { q: "Microscopic finding of clue cells requires that what percentage of epithelial cells be clue cells?", options: ["≥10%", "≥20%", "≥30%", "≥50%"], ans: 1 },
+                { q: "The Nugent score is based on:", options: ["Culture results", "Gram stain quantification of bacterial morphotypes", "pH measurement", "Whiff test"], ans: 1 },
+                { q: "Which of the following is NOT typically present in BV?", options: ["Clue cells", "Increased pH", "Leukocytes (PMNs) in large numbers", "Fishy odor"], ans: 2 },
+                { q: "In BV, the vaginal pH is usually:", options: ["3.5‑4.0", "4.5‑6.0", "7.0‑7.5", "8.0"], ans: 1 }
+            ] },
+            treatment: { title: "Treatment & Complications", next: "prevention", questions: [
+                { q: "First‑line oral therapy for non‑pregnant women with BV is:", options: ["Metronidazole 500 mg BID for 7 days", "Doxycycline 100 mg BID", "Azithromycin 1 g single dose", "Ceftriaxone IM"], ans: 0 },
+                { q: "Which drug should not be taken with alcohol (disulfiram reaction)?", options: ["Metronidazole", "Clindamycin", "Tinidazole", "Both A and C"], ans: 3 },
+                { q: "Which pregnancy complication is associated with BV?", options: ["Preterm birth", "Hyperemesis", "Gestational diabetes", "Preeclampsia"], ans: 0 },
+                { q: "What is the alternative intravaginal treatment for BV?", options: ["Clindamycin 2% cream", "Miconazole suppository", "Estrogen cream", "Betadine douche"], ans: 0 },
+                { q: "Is routine treatment of male sexual partners recommended for BV?", options: ["Yes, always", "No, not recommended", "Only if symptomatic", "Only for pregnant women"], ans: 1 },
+                { q: "What is the recurrence rate of BV within 6 months?", options: ["10‑15%", "30‑40%", "50‑60%", ">80%"], ans: 2 },
+                { q: "Which of the following is NOT a complication of BV?", options: ["Post‑hysterectomy cuff cellulitis", "Increased HIV acquisition risk", "Pelvic inflammatory disease (PID)", "Permanent infertility without treatment"], ans: 3 },
+                { q: "Metronidazole vaginal gel is used for how many days?", options: ["1 day", "3 days", "5 days", "14 days"], ans: 2 },
+                { q: "Which oral antibiotic can be used as a single 2‑gram dose for BV?", options: ["Metronidazole", "Tinidazole", "Secnidazole", "All of the above"], ans: 3 },
+                { q: "Treatment of BV in pregnancy is important to reduce:", options: ["Preterm birth", "Maternal anemia", "Gestational hypertension", "Cesarean section"], ans: 0 }
+            ] },
+            prevention: { title: "Prevention & Health Education", next: "phn", questions: [
+                { q: "Which practice increases the risk of BV?", options: ["Douching", "Using condoms", "Wearing cotton underwear", "Urinating after intercourse"], ans: 0 },
+                { q: "What should a patient be advised to avoid while taking metronidazole?", options: ["Dairy products", "Alcohol", "Caffeine", "Sunlight"], ans: 1 },
+                { q: "Which behavioral change may reduce BV recurrence?", options: ["Consistent condom use", "Douching weekly", "Increasing vaginal intercourse", "Using scented tampons"], ans: 0 },
+                { q: "Probiotics containing Lactobacillus may help by:", options: ["Killing Gardnerella directly", "Restoring normal vaginal flora", "Increasing vaginal pH", "None of the above"], ans: 1 },
+                { q: "Why should patients complete the full course of antibiotics?", options: ["To prevent resistance", "To reduce recurrence", "Both A and B", "No reason"], ans: 2 },
+                { q: "Women with BV should be offered screening for other STIs because:", options: ["BV increases STI risk", "BV is caused by same organisms", "Treatment is identical", "No relationship"], ans: 0 },
+                { q: "Which of the following is a correct health teaching?", options: ["BV is caused by poor hygiene", "BV is not contagious to male partners", "Douching with vinegar cures BV", "BV always needs partner treatment"], ans: 1 },
+                { q: "To prevent recurrence, patients are advised to:", options: ["Avoid douching", "Use condoms", "Limit number of sex partners", "All of the above"], ans: 3 },
+                { q: "Is BV associated with an increased risk of HIV acquisition?", options: ["Yes", "No"], ans: 0 },
+                { q: "What should be told to a pregnant woman with BV?", options: ["It’s harmless, ignore it", "Treatment may prevent preterm birth; medication is safe", "Wait until delivery to treat", "Only use vaginal creams in pregnancy"], ans: 1 }
+            ] },
+            phn: { title: "PHN Role & Nursing Care", next: "mnemonics", questions: [
+                { q: "When a patient presents with fishy‑smelling discharge, the PHN should first:", options: ["Prescribe metronidazole immediately", "Take history and refer for diagnostic testing (microscopy/pH)", "Advise douching", "Treat partner"], ans: 1 },
+                { q: "What is the nurse’s role regarding partner notification?", options: ["Treat all male partners", "Inform female partners to be evaluated for STIs", "Ignore partners", "Mandatory reporting to health department"], ans: 1 },
+                { q: "During pregnancy, the PHN should emphasize:", options: ["BV treatment reduces preterm birth", "BV is not harmful", "Treatment only after delivery", "Partner must be treated first"], ans: 0 },
+                { q: "Which laboratory test is most accessible in RHUs for BV diagnosis?", options: ["Gram stain", "Wet mount (saline microscopy for clue cells) and whiff test", "Culture", "PCR"], ans: 1 },
+                { q: "The PHN should advise a patient taking metronidazole to:", options: ["Avoid sex for 1 week", "Avoid alcohol until 48 hours after last dose", "Take with food only", "Use barrier contraception"], ans: 1 },
+                { q: "What should be done for a patient with recurrent BV?", options: ["Long‑term suppressive therapy (e.g., metronidazole gel twice weekly)", "Partner treatment", "Hysterectomy", "No treatment"], ans: 0 },
+                { q: "Which statement about BV is true for patient education?", options: ["BV is an STD", "BV is not caused by poor hygiene", "BV requires aggressive douching", "BV always causes fever"], ans: 1 },
+                { q: "The PHN should instruct the patient to return if:", options: ["Symptoms persist after treatment", "Recurrence occurs", "Pregnancy", "All of the above"], ans: 3 },
+                { q: "After treatment, follow‑up test‑of‑cure is:", options: ["Routinely recommended", "Only if symptoms persist", "Always required", "Never needed"], ans: 1 },
+                { q: "The PHN’s role in health promotion includes:", options: ["Discouraging douching", "Promoting condom use", "Educating about BV and pregnancy risks", "All of the above"], ans: 3 }
+            ] }
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for (let sec of ['overview','transmission','clinical','treatment','prevention','phn']) {
+            finalQ = finalQ.concat(quizzes[sec].questions);
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "What is the most characteristic microscopic finding in BV?", options: ["Pseudohyphae", "Clue cells", "Trichomonads", "Gram‑positive cocci"], ans: 1 });
+        quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Gardnerella Vaginitis (BV)", next: null, questions: finalQ };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(id) {
+            if (!unlockedSections.includes(id) && id !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-gv-light','text-gv-dark','border-r-4','border-gv-dark'); btn.classList.add('text-slate-600'); });
+            const active = document.getElementById('btn-'+id); if(active) active.classList.add('bg-gv-light','text-gv-dark','border-r-4','border-gv-dark');
+            if(window.innerWidth<768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            ['home','overview','transmission','clinical','treatment','prevention','phn','mnemonics','final_quiz_sec'].forEach(sec=>{
+                const btn = document.getElementById('btn-'+sec); if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return;
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container'); container.innerHTML = '';
+            qd.questions.forEach((q,idx)=>{
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt,oi)=>{ html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-gv"><span>${opt}</span></label>`; });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz]; if(!qd) return;
+            let score = 0;
+            for(let i=0;i<qd.questions.length;i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = sel && parseInt(sel.value) === qd.questions[i].ans;
+                if(isCorrect) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv) {
+                    fbDiv.classList.remove('hidden');
+                    const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct</span>`;
+                    else fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct answer: ${correctAns}</span>`;
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden');
+            if(percent>=80) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center mb-2">🏆</div><h3 class="text-2xl font-black text-center">BV Expert!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close Exam</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center mb-2">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center mb-2">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%) - need 80%</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-gv-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-gv-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s = document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', ()=>{
+            updateSidebarUI();
+            document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); }));
+            const flip = document.getElementById('flipCardGV'); if(flip) flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
+        });
+    </script>
+</body>
+</html>
